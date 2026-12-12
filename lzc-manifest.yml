@@ -2,6 +2,7 @@ usage: |
   访问地址：https://{{ .S.AppDomain }}
   bitmagnet 是一个自托管的 BitTorrent 索引器与 DHT 爬虫。
   首次启动后爬虫会自动运行，稍候即可在 Web 界面中看到结果。
+  数据保存在 /lzcapp/var/bitmagnet 与 /lzcapp/var/postgres，卸载应用会一并删除，请定期备份。
 application:
   subdomain: bitmagnet
   background_task: true
@@ -9,6 +10,7 @@ application:
     - /=http://bitmagnet:3333/
 services:
   bitmagnet:
+    # upstream: ghcr.io/harry2687/bitmagnet-ng:v0.12.1
     image: ghcr.io/harry2687/bitmagnet-ng:v0.12.1
     environment:
       - POSTGRES_HOST=postgres
@@ -20,8 +22,16 @@ services:
     binds:
       - /lzcapp/var/bitmagnet/config:/root/.config/bitmagnet
       - /lzcapp/var/bitmagnet/data:/root/.local/share/bitmagnet
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS http://127.0.0.1:3333/ >/dev/null || exit 1
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
   postgres:
-    image: docker.io/postgres:16-alpine
+    image: docker.1ms.run/library/postgres:16-alpine
     environment:
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DB=bitmagnet
@@ -34,4 +44,6 @@ services:
         - CMD-SHELL
         - pg_isready -U postgres -d bitmagnet
       interval: 10s
+      timeout: 5s
+      retries: 12
       start_period: 20s

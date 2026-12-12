@@ -1,55 +1,30 @@
-name: Package LazyCat LPK
+name: Build bitmagnet-ng LPK
 
 on:
-  workflow_dispatch:
   schedule:
-    - cron: '17 3 * * *'
-  workflow_run:
-    workflows: ["Deploy Image to GHCR"]
-    types: [completed]
+    - cron: "23 19 * * *"
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 
 concurrency:
-  group: lazycat-${{ github.repository }}
+  group: bitmagnet-ng-lpk
   cancel-in-progress: false
 
 jobs:
-  package:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Build LPK
-        id: lazycat
-        uses: lazycat-adapter/lazycat-action@v1
-        with:
-          operation: check
-          config: .github/lazycat-action.yml
-          dry-run: false
-
-      - name: Upload LPK
-        if: steps.lazycat.outputs.lpk-path != ''
-        uses: actions/upload-artifact@v7
-        with:
-          name: bitmagnet-lpk-${{ steps.lazycat.outputs.version }}
-          path: ${{ steps.lazycat.outputs.lpk-path }}
-          if-no-files-found: error
-
-      - name: Summary
-        if: steps.lazycat.outputs.lpk-path != ''
-        run: |
-          {
-            echo "### LazyCat LPK"
-            echo ""
-            echo "- Version: \`${{ steps.lazycat.outputs.version }}\`"
-            echo "- Package: \`${{ steps.lazycat.outputs.package-id }}\`"
-            echo "- SHA256: \`${{ steps.lazycat.outputs.sha256 }}\`"
-          } >> "$GITHUB_STEP_SUMMARY"
+  lazycat:
+    name: Publish LPK
+    uses: ca-x/lazycat-github-action/.github/workflows/lazycat.yml@v1
+    with:
+      operation: auto
+      config: .github/lazycat-action.yml
+      versioned-release-asset: true
+    secrets:
+      REGISTRY: ghcr.io
+      REGISTRY_USERNAME: ${{ github.actor }}
+      REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
