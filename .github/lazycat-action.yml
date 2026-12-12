@@ -1,0 +1,33 @@
+version: 2
+project:
+  root: .
+  build_config: lzc-build.yml
+  package_file: package.yml
+  output: dist/cloud.lazycat.app.bitmagnet.lpk
+  target_arch: amd64
+source:
+  kind: oci
+  image: ghcr.io/harry2687/bitmagnet-ng
+  select:
+    strategy: semver-tag
+    channel: stable
+    tag_regex: '^v?[0-9]+\.[0-9]+\.[0-9]+$'
+state:
+  file: .lazycat-action.lock.yml
+update:
+  strategy: pull
+  allow_downgrade: false
+build:
+  run_buildscript: false
+  prepare:
+    mode: passthrough
+images:
+  - id: bitmagnet
+    target: service
+    service: bitmagnet
+    source: ghcr.io/harry2687/bitmagnet-ng
+    delivery:
+      mode: direct
+stores:
+  official:
+    enabled: false

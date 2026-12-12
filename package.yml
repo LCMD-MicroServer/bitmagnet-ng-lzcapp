@@ -1,0 +1,15 @@
+package: cloud.lazycat.app.bitmagnet
+version: 0.0.0
+name: bitmagnet
+description: Self-hosted BitTorrent indexer, DHT crawler and torrent search engine with a Web UI.
+homepage: https://github.com/Harry2687/bitmagnet-ng
+author: Harry2687
+license: MIT
+min_os_version: 1.5.0
+locales:
+  zh-CN:
+    name: bitmagnet
+    description: 自托管的 BitTorrent 索引器、DHT 爬虫与种子搜索引擎，提供 Web 界面。
+  en-US:
+    name: bitmagnet
+    description: Self-hosted BitTorrent indexer, DHT crawler and torrent search engine with a Web UI.
