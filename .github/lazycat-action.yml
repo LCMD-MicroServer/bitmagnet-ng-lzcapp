@@ -27,8 +27,7 @@ images:
     sort: semver
     tag_regex: '^v?\d+\.\d+\.\d+$'
     delivery:
-      mode: mirror
-      require_digest_match: true
+      mode: direct
 
 release:
   use_github_release_notes: true

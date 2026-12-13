@@ -10,8 +10,8 @@ application:
     - /=http://bitmagnet:3333/
 services:
   bitmagnet:
-    # upstream: ghcr.io/harry2687/bitmagnet-ng:v0.12.1
-    image: ghcr.io/harry2687/bitmagnet-ng:v0.12.1
+    # upstream: ghcr.io/harry2687/bitmagnet-ng:v0.13.1
+    image: ghcr.io/harry2687/bitmagnet-ng:v0.13.1
     environment:
       - POSTGRES_HOST=postgres
       - POSTGRES_PASSWORD=postgres
