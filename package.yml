@@ -1,5 +1,5 @@
 package: community.lazycat.app.bitmagnet
-version: 0.13.3
+version: 0.14.0
 name: bitmagnet
 description: "Self-hosted BitTorrent indexer, DHT crawler and torrent search engine with a Web UI."
 min_os_version: "1.5.0"
